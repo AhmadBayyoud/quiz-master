@@ -1,0 +1,72 @@
+.questionCard {
+  height: 415px;
+  width: 730px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  border-radius: 15px;
+  background-color: var(--accent-bg);
+  border: var(--accent-border);
+  padding: 15px 25px;
+  text-align: center;
+}
+
+.timer {
+  width: fit-content;
+}
+
+.answersContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.answer {
+  padding: 15px 0;
+  color: var(--accent-inverted);
+  background-color: var(--accent-inverted-bg);
+  border: var(--accent-inverted-border);
+  text-align: center;
+  cursor: pointer;
+  border-radius: 8px;
+  width: 100%;
+  transition: 0.3s ease-out;
+}
+
+.answer:hover {
+  transform: scale(1.05);
+}
+
+.selectedAnswer {
+  color: var(--accent);
+  background-color: var(--accent-bg);
+  border: var(--accent-border);
+}
+
+.correctAnswer {
+  color: oklch(92.5% 0.084 155.995);
+  background-color: oklch(39.3% 0.095 152.535);
+  border: 1px solid oklch(92.5% 0.084 155.995);
+  cursor: default;
+}
+
+.incorrectAnswer {
+  color: oklch(88.5% 0.062 18.334);
+  background-color: oklch(39.6% 0.141 25.723);
+  border: 1px solid oklch(88.5% 0.062 18.334);
+  cursor: default;
+}
+
+.unSelectedAnswer {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.btnContainer {
+  margin-top: 10px;
+  width: 25%;
+  height: 45px;
+}

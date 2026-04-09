@@ -1,0 +1,45 @@
+button {
+  width: 100%;
+  height: 100%;
+}
+
+.primary {
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: var(--accent-bg);
+  border: var(--accent-border);
+  color: var(--accent);
+}
+
+.secondary {
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: var(--accent-inverted-bg);
+  border: var(--accent-inverted-border);
+  color: var(--accent-inverted);
+}
+
+.secondary:disabled,
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}

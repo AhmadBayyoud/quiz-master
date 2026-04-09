@@ -1,0 +1,27 @@
+import { useContext } from "react";
+import arrow from "../assets/arrow-right.svg";
+import styles from "../styles/startScreen.module.css";
+import Button from "./AppButton";
+import { pageContext } from "../context/PageContext";
+
+export default function StartScreen() {
+  const context = useContext(pageContext);
+  const handleButtonClick = () => {
+    context?.setCurrentPage(1);
+  };
+
+  return (
+    <>
+      <div className={styles.mainContainer}>
+        <div className={styles.btnContainer}>
+          <Button
+            type="primary"
+            icon={arrow}
+            label="Start Quiz"
+            onClick={handleButtonClick}
+          />
+        </div>
+      </div>
+    </>
+  );
+}

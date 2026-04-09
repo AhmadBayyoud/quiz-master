@@ -1,0 +1,19 @@
+.mainContainer {
+  width: fit-content;
+  padding-top: 50px;
+  margin: 0 auto;
+}
+
+.actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.btnContainer {
+  width: 45%;
+  height: 45px;
+}

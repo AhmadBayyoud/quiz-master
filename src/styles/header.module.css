@@ -1,0 +1,14 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 85px;
+  box-shadow: 0px 10px 15px 5px rgba(0, 0, 0, 0.1);
+  background-color: var(--accent-bg);
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+}
