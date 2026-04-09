@@ -5,15 +5,9 @@ import { pageContext } from "../context/PageContext";
 
 export default function MainPage() {
   const context = useContext(pageContext);
-  return (
-    <>
-      {context?.currentPage === 0 ? (
-        <StartScreen />
-      ) : context?.currentPage === 1 ? (
-        <Quiz />
-      ) : (
-        ""
-      )}
-    </>
-  );
+
+  if (!context)
+    throw new Error("MainPage must be used within a PageContextProvider");
+
+  return <>{context.hasStarted ? <Quiz /> : <StartScreen />}</>;
 }

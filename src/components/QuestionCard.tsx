@@ -8,25 +8,32 @@ interface questionCardProps {
   correctAnswer: number;
   handleAnswerClick: (index: number) => void;
   handleTimerEnd: () => void;
+  currentQuestion: number;
 }
 
 interface timerProps {
   handleTimerEnd: () => void;
+  currentQuestion: number;
 }
 
-const Timer = ({ handleTimerEnd }: timerProps) => {
+const Timer = ({ handleTimerEnd, currentQuestion }: timerProps) => {
   const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSeconds(0);
+  }, [currentQuestion]);
+
+  useEffect(() => {
     const interval = setInterval(() => {
-      setSeconds((s) => (s === 59 ? 0 : s + 1));
+      setSeconds((s) => s+1);
     }, 1000);
     return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
-    if (seconds >= 59) handleTimerEnd();
-  }, [seconds]);
+    if (seconds === 60) handleTimerEnd();
+  }, [seconds, handleTimerEnd]);
 
   return (
     <div
@@ -41,10 +48,11 @@ export default function QuestionCard({
   correctAnswer,
   handleAnswerClick,
   handleTimerEnd,
+  currentQuestion,
 }: questionCardProps) {
   return (
     <div className={styles.questionCard}>
-      <Timer handleTimerEnd={handleTimerEnd} />
+      <Timer handleTimerEnd={handleTimerEnd} currentQuestion={currentQuestion} />
       <h1> {question?.text} </h1>
       <div className={styles.answersContainer}>
         {question?.answers.map((answer, i) => {

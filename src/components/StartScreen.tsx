@@ -6,22 +6,24 @@ import { pageContext } from "../context/PageContext";
 
 export default function StartScreen() {
   const context = useContext(pageContext);
+
+  if (!context)
+    throw new Error("StartScreen must be used within a PageContextProvider");
+
   const handleButtonClick = () => {
-    context?.setCurrentPage(1);
+    context.setHasStarted(true);
   };
 
   return (
-    <>
-      <div className={styles.mainContainer}>
-        <div className={styles.btnContainer}>
-          <Button
-            type="primary"
-            icon={arrow}
-            label="Start Quiz"
-            onClick={handleButtonClick}
-          />
-        </div>
+    <div className={styles.mainContainer}>
+      <div className={styles.btnContainer}>
+        <Button
+          type="primary"
+          icon={arrow}
+          label="Start Quiz"
+          onClick={handleButtonClick}
+        />
       </div>
-    </>
+    </div>
   );
 }

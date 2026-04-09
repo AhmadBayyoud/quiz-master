@@ -6,10 +6,10 @@ export default function PageContextProvider({
 }: {
   children: React.JSX.Element;
 }) {
-  const [currentPage, setCurrentPage] = useState(0);
+  const [hasStarted, setHasStarted] = useState(false);
 
   return (
-    <pageContext.Provider value={{ currentPage, setCurrentPage }}>
+    <pageContext.Provider value={{ hasStarted, setHasStarted }}>
       {children}
     </pageContext.Provider>
   );
