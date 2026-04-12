@@ -16,6 +16,10 @@
   width: fit-content;
 }
 
+.stopped {
+  opacity: 0.3;
+}
+
 .answersContainer {
   width: 100%;
   display: flex;
