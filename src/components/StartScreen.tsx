@@ -7,7 +7,7 @@ import { pageContext } from "../context/PageContext";
 export default function StartScreen() {
   const context = useContext(pageContext);
   const handleButtonClick = () => {
-    context?.setCurrentPage(1);
+    context?.setHasStarted(true);
   };
 
   return (

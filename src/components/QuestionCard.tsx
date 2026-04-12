@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "../styles/questionCard.module.css";
 import type { questionSchema } from "./Quiz";
+import classNames from "classnames";
 
 interface questionCardProps {
   question?: questionSchema;
@@ -12,21 +13,26 @@ interface questionCardProps {
 
 interface timerProps {
   handleTimerEnd: () => void;
+  question: questionSchema | undefined;
 }
 
-const Timer = ({ handleTimerEnd }: timerProps) => {
+const Timer = ({ handleTimerEnd, question }: timerProps) => {
   const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSeconds(0);
     const interval = setInterval(() => {
-      setSeconds((s) => (s === 59 ? 0 : s + 1));
+      setSeconds((s) => {
+        if (s + 1 >= 60) {
+          handleTimerEnd();
+          return 0;
+        }
+        return s + 1;
+      });
     }, 1000);
     return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    if (seconds >= 59) handleTimerEnd();
-  }, [seconds]);
+  }, [question, handleTimerEnd]);
 
   return (
     <div
@@ -44,22 +50,19 @@ export default function QuestionCard({
 }: questionCardProps) {
   return (
     <div className={styles.questionCard}>
-      <Timer handleTimerEnd={handleTimerEnd} />
+      <Timer handleTimerEnd={handleTimerEnd} question={question} />
       <h1> {question?.text} </h1>
       <div className={styles.answersContainer}>
         {question?.answers.map((answer, i) => {
-          let className = "";
-          if (selectedAnswer !== null && selectedAnswer === i) {
-            className =
-              i === correctAnswer
-                ? styles["correctAnswer"]
-                : styles["incorrectAnswer"];
-          } else if (selectedAnswer !== null) {
-            className =
-              i === correctAnswer
-                ? styles["correctAnswer"]
-                : styles["unSelectedAnswer"];
-          }
+          const className =
+            selectedAnswer != null &&
+            classNames({
+              [`${styles.correctAnswer}`]: i === correctAnswer,
+              [`${styles.incorrectAnswer}`]:
+                i === selectedAnswer && i != correctAnswer,
+              [`${styles.unSelectedAnswer}`]:
+                i != selectedAnswer && i != correctAnswer,
+            });
 
           return (
             <div

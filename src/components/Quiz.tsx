@@ -19,9 +19,7 @@ export interface questionSchema {
 
 const url =
   "https://quizapi.io/api/v1/questions?quiz_id=cmnq7fxgl000aajutd7o8vy8a&include_answers=true";
-
 const token = "qa_sk_c8ea05313c0a0ee35dd249a614755e805271fc26";
-let showScore = false;
 
 export default function Quiz() {
   const context = useContext(pageContext);
@@ -29,19 +27,20 @@ export default function Quiz() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [score, setScore] = useState(0);
+  const [showScore, setShowScore] = useState(false);
 
   const quizReset = () => {
     setCurrentQuestion(0);
     setSelectedAnswer(null);
     setScore(0);
-    showScore = false;
+    setShowScore(false);
   };
 
   const nextQuestion = () => {
     if (!isLastQuestion) {
       setCurrentQuestion(currentQuestion + 1);
     } else {
-      showScore = true;
+      setShowScore(true);
     }
     if (selectedAnswer === correctAnswer) setScore(score + 1);
     setSelectedAnswer(null);
@@ -83,8 +82,7 @@ export default function Quiz() {
   };
 
   const handleHomeClick = () => {
-    quizReset();
-    context?.setCurrentPage(0);
+    context?.setHasStarted(false);
   };
 
   const handleTimerEnd = () => {

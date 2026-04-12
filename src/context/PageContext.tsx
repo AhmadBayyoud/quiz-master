@@ -1,8 +1,8 @@
 import React, { createContext } from "react";
 
 interface PageContextProps {
-    currentPage: number,
-    setCurrentPage: React.Dispatch<React.SetStateAction<number>>
+    hasStarted: boolean,
+    setHasStarted: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export const pageContext = createContext<PageContextProps | null>(null);
